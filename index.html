@@ -339,6 +339,15 @@
       if(!l || (r.t||0) > (l.t||0)) state.fields[id]=r;
     });
   }
+  function persist(){
+    try{ localStorage.setItem("m1-futari-v1", JSON.stringify(state)); }catch(e){}
+  }
+  function loadLocal(){
+    try{
+      var s=localStorage.getItem("m1-futari-v1");
+      if(s) merge(JSON.parse(s));
+    }catch(e){}
+  }
   function save(){
     savePending=false; setSync("busy","保存中…");
     // 保存前にサーバーの最新を取り込んでから書く（古い画面のまま保存して相手の入力を消さないため）
@@ -357,7 +366,7 @@
   }
   function load(){
     fetch(URL).then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){ if(j){ merge(j); applyToInputs(); renderSummary(); if(!savePending) setSync("ok","同期済み"); } })
+      .then(function(j){ if(j){ merge(j); persist(); applyToInputs(); renderSummary(); if(!savePending) setSync("ok","同期済み"); } })
       .catch(function(){ setSync("err","接続エラー"); });
   }
   document.querySelectorAll("[data-f]").forEach(function(el){
@@ -366,11 +375,11 @@
     el.addEventListener("blur", function(){ focusedId=null; load(); });
     el.addEventListener("input", function(){
       state.fields[id]={v:el.value, t:Date.now()};
-      scheduleSave(); renderSummary();
+      persist(); scheduleSave(); renderSummary();
     });
     el.addEventListener("change", function(){
       state.fields[id]={v:el.value, t:Date.now()};
-      scheduleSave(); renderSummary();
+      persist(); scheduleSave(); renderSummary();
     });
   });
 
@@ -429,6 +438,7 @@
     }).join("");
   }
 
+  loadLocal(); applyToInputs();
   load(); renderSummary();
   setInterval(load, 3000);
 })();
