@@ -341,8 +341,13 @@
   }
   function save(){
     savePending=false; setSync("busy","保存中…");
-    fetch(URL,{method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(state)})
-      .then(function(r){ if(!r.ok) throw new Error("save"); setSync("ok","同期済み"); })
+    // 保存前にサーバーの最新を取り込んでから書く（古い画面のまま保存して相手の入力を消さないため）
+    fetch(URL).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(j) merge(j);
+        return fetch(URL,{method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(state)});
+      })
+      .then(function(r){ if(!r.ok) throw new Error("save"); setSync("ok","同期済み"); applyToInputs(); renderSummary(); })
       .catch(function(){ setSync("err","接続エラー（入力はこの端末に残っています）"); });
   }
   function scheduleSave(){
