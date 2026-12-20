@@ -214,6 +214,11 @@
     <div id="ranking"><div class="empty-note">点数が入ると、ここにランキングが出ます。</div></div>
   </section>
 
+  <section>
+    <h2>実際の順位（公式の点数）</h2>
+    <div id="officialRanking"><div class="empty-note">実際の点数が入ると、ここに順位が出ます。</div></div>
+  </section>
+
   <footer>
     <button id="lockBtn" type="button">扉を閉じる</button>
   </footer>
@@ -301,6 +306,10 @@
           '<input type="number" inputmode="numeric" min="0" max="100" placeholder="―" data-f="score.'+idx+'.soshi"></div>'+
         '<div class="score-box ayaka"><label>彩花さん</label>'+
           '<input type="number" inputmode="numeric" min="0" max="100" placeholder="―" data-f="score.'+idx+'.ayaka"></div>'+
+      '</div>'+
+      '<div class="scores" style="margin-top:8px;">'+
+        '<div class="score-box official"><label>実際の点数（公式）</label>'+
+          '<input type="number" inputmode="numeric" min="0" max="1000" placeholder="―" data-f="official.'+idx+'"></div>'+
       '</div>'+
       '<div class="note"><input type="text" placeholder="一言メモ" data-f="note.'+idx+'"></div>';
     actsBox.appendChild(d);
@@ -396,10 +405,22 @@
     });
     rows.sort(function(x,y){ return y.sum-x.sum; });
     var rk=document.getElementById("ranking");
-    if(!rows.length){ rk.innerHTML='<div class="empty-note">点数が入ると、ここにランキングが出ます。</div>'; return; }
-    rk.innerHTML=rows.map(function(r,i){
+    if(!rows.length){ rk.innerHTML='<div class="empty-note">点数が入ると、ここにランキングが出ます。</div>'; }
+    else rk.innerHTML=rows.map(function(r,i){
       return '<div class="rank-item"><div class="rno">'+(i+1)+'</div><div class="rname">'+r.name+
         '</div><div class="rscore">秦士 '+(r.a===null?"―":r.a)+' ・ 彩花 '+(r.b===null?"―":r.b)+' ＝ <b>'+r.sum+'点</b></div></div>';
+    }).join("");
+    var orows=[];
+    ACTS.forEach(function(name,idx){
+      var o=getNum("official."+idx);
+      if(o!==null) orows.push({name:name, pts:o});
+    });
+    orows.sort(function(x,y){ return y.pts-x.pts; });
+    var ork=document.getElementById("officialRanking");
+    if(!orows.length){ ork.innerHTML='<div class="empty-note">実際の点数が入ると、ここに順位が出ます。</div>'; }
+    else ork.innerHTML=orows.map(function(r,i){
+      return '<div class="rank-item"><div class="rno">'+(i+1)+'</div><div class="rname">'+r.name+
+        '</div><div class="rscore"><b>'+r.pts+'点</b></div></div>';
     }).join("");
   }
 
