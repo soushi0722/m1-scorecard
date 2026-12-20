@@ -455,10 +455,22 @@
     }).join("");
     var fin=document.getElementById("finalists");
     if(orows.length<3){ fin.innerHTML='<div class="empty-note">公式の点数がそろうと、最終決戦の3組が出ます。</div>'; }
-    else fin.innerHTML='<div class="empty-note" style="margin-bottom:6px;">最終決戦に進む3組（公式の点数順）</div>'+orows.slice(0,3).map(function(r,i){
-      return '<div class="rank-item"><div class="rno">'+(i+1)+'</div><div class="rname">'+r.name+
-        '</div><div class="rscore"><b>'+r.pts+'点</b></div></div>';
-    }).join("");
+    else{
+      var top3=orows.slice(0,3);
+      var totalVotes=0, champ=null;
+      top3.forEach(function(r){
+        var fv=getNum("fvote."+ACTS.indexOf(r.name));
+        r.votes=fv; if(fv) totalVotes+=fv;
+        if(fv!==null && (!champ || fv>champ.votes)) champ=r;
+      });
+      var fh='<div class="empty-note" style="margin-bottom:6px;">最終決戦に進む3組（公式の点数順）</div>'+top3.map(function(r,i){
+        return '<div class="rank-item"><div class="rno">'+(i+1)+'</div><div class="rname">'+r.name+
+          '</div><div class="rscore"><b>'+r.pts+'点</b>'+(r.votes!==null ? ' ・ 決勝票 <b>'+r.votes+'票</b>' : '')+'</div></div>';
+      }).join("");
+      if(totalVotes>=9 && champ) fh+='<div class="empty-note" style="margin-top:8px;font-size:1.15em;">👑 優勝：<b>'+champ.name+'</b>（'+champ.votes+'票）</div>';
+      else if(totalVotes>0) fh+='<div class="empty-note" style="margin-top:6px;">決勝票は現在 '+totalVotes+' / 9 票まで入っています。</div>';
+      fin.innerHTML=fh;
+    }
     var fv=document.getElementById("finalVotes");
     var vs=getVal("final.soshi"), va=getVal("final.ayaka");
     if(!vs && !va){ fv.innerHTML='<div class="empty-note">投票すると、ここにふたりの投票が出ます。</div>'; }
