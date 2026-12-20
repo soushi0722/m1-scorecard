@@ -225,11 +225,11 @@
     <div id="finalists" style="margin-top:10px;"><div class="empty-note">公式の点数がそろうと、最終決戦の3組が出ます。</div></div>
     <div class="person soshi" style="margin-top:14px;">
       <h3>秦士さんの投票</h3>
-      <div class="field"><label>優勝はこの組</label><select data-f="final.soshi"></select></div>
+      <div class="field"><label>優勝はこの組</label><select data-f="final.soshi" data-final="1"></select></div>
     </div>
     <div class="person ayaka">
       <h3>彩花さんの投票</h3>
-      <div class="field"><label>優勝はこの組</label><select data-f="final.ayaka"></select></div>
+      <div class="field"><label>優勝はこの組</label><select data-f="final.ayaka" data-final="1"></select></div>
     </div>
     <div id="finalVotes" style="margin-top:10px;"></div>
   </section>
@@ -247,7 +247,8 @@
   var KEY = "m1-2026-futari-v1";
   var URL = "https://kvdb.io/" + BUCKET + "/" + KEY;
   var ACTS = ["真空ジェシカ","ヤーレンズ","豪快キャプテン","しんみ","ダンビラムーチョ",
-              "ミキ","ジョックロック","空前メテオ","アインシュタイン","敗者復活組"];
+              "ミキ","ジョックロック","空前メテオ","アインシュタイン","ちゃんぴおんず"];
+  var FINALISTS = ["豪快キャプテン","真空ジェシカ","ちゃんぴおんず"];
 
   /* ---------- 扉 ---------- */
   var gate = document.getElementById("gate");
@@ -306,7 +307,8 @@
   document.querySelectorAll("select[data-f]").forEach(function(sel){
     var o0=document.createElement("option"); o0.value=""; o0.textContent="― 選んでください ―";
     sel.appendChild(o0);
-    ACTS.forEach(function(a){
+    var list = sel.hasAttribute("data-final") ? FINALISTS : ACTS;
+    list.forEach(function(a){
       var o=document.createElement("option"); o.value=a; o.textContent=a; sel.appendChild(o);
     });
   });
