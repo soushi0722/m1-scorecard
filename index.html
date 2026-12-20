@@ -219,6 +219,21 @@
     <div id="officialRanking"><div class="empty-note">実際の点数が入ると、ここに順位が出ます。</div></div>
   </section>
 
+  <section>
+    <h2>ファイナルステージ投票</h2>
+    <div class="highlights">公式の点数で上位3組が最終決戦に進みます。優勝だと思う1組に投票してください。</div>
+    <div id="finalists" style="margin-top:10px;"><div class="empty-note">公式の点数がそろうと、最終決戦の3組が出ます。</div></div>
+    <div class="person soshi" style="margin-top:14px;">
+      <h3>秦士さんの投票</h3>
+      <div class="field"><label>優勝はこの組</label><select data-f="final.soshi"></select></div>
+    </div>
+    <div class="person ayaka">
+      <h3>彩花さんの投票</h3>
+      <div class="field"><label>優勝はこの組</label><select data-f="final.ayaka"></select></div>
+    </div>
+    <div id="finalVotes" style="margin-top:10px;"></div>
+  </section>
+
   <footer>
     <button id="lockBtn" type="button">扉を閉じる</button>
   </footer>
@@ -436,6 +451,21 @@
       return '<div class="rank-item"><div class="rno">'+(i+1)+'</div><div class="rname">'+r.name+
         '</div><div class="rscore"><b>'+r.pts+'点</b></div></div>';
     }).join("");
+    var fin=document.getElementById("finalists");
+    if(orows.length<3){ fin.innerHTML='<div class="empty-note">公式の点数がそろうと、最終決戦の3組が出ます。</div>'; }
+    else fin.innerHTML='<div class="empty-note" style="margin-bottom:6px;">最終決戦に進む3組（公式の点数順）</div>'+orows.slice(0,3).map(function(r,i){
+      return '<div class="rank-item"><div class="rno">'+(i+1)+'</div><div class="rname">'+r.name+
+        '</div><div class="rscore"><b>'+r.pts+'点</b></div></div>';
+    }).join("");
+    var fv=document.getElementById("finalVotes");
+    var vs=getVal("final.soshi"), va=getVal("final.ayaka");
+    if(!vs && !va){ fv.innerHTML='<div class="empty-note">投票すると、ここにふたりの投票が出ます。</div>'; }
+    else{
+      var h='<div class="rank-item"><div class="rname">秦士さんの投票</div><div class="rscore"><b>'+(vs||"―")+'</b></div></div>'+
+            '<div class="rank-item"><div class="rname">彩花さんの投票</div><div class="rscore"><b>'+(va||"―")+'</b></div></div>';
+      if(vs && va && vs===va) h+='<div class="empty-note" style="margin-top:6px;">ふたりの投票が一致しました。</div>';
+      fv.innerHTML=h;
+    }
   }
 
   loadLocal(); applyToInputs();
