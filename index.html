@@ -64,9 +64,9 @@
   .gate-hint{font-size:11px; color:#8d8168; letter-spacing:.1em;}
 
   /* ---------- 守護の大蛇（恐怖演出） ---------- */
-  #serpent{position:absolute; left:50%; top:-10%; width:min(94vw,470px); z-index:5;
+  #serpent{position:absolute; left:50%; top:-2%; width:min(94vw,470px); z-index:5;
     transform:translate(-50%,-38%) scale(.3); opacity:0; pointer-events:none;}
-  #serpent.hold{transform:translate(-50%,5%) scale(1.1); opacity:1;}
+  #serpent.hold{transform:translate(-50%,10%) scale(1.1); opacity:1;}
   #serpent img{display:block; width:100%;
     -webkit-mask-image:radial-gradient(ellipse 63% 60% at 50% 44%, #000 56%, transparent 75%);
     mask-image:radial-gradient(ellipse 63% 60% at 50% 44%, #000 56%, transparent 75%);}
@@ -74,10 +74,10 @@
   @keyframes lunge{
     0%{transform:translate(-50%,-38%) scale(.3); opacity:0;}
     12%{opacity:1;}
-    38%{transform:translate(-50%,3%) scale(1.02); opacity:1;}
-    52%{transform:translate(-51%,6%) scale(1.12);}
-    62%{transform:translate(-49%,5%) scale(1.1);}
-    78%{transform:translate(-50%,1%) scale(.95); opacity:1;}
+    38%{transform:translate(-50%,8%) scale(1.02); opacity:1;}
+    52%{transform:translate(-51%,11%) scale(1.12);}
+    62%{transform:translate(-49%,10%) scale(1.1);}
+    78%{transform:translate(-50%,6%) scale(.95); opacity:1;}
     100%{transform:translate(-50%,-30%) scale(.45); opacity:0;}
   }
   #flash{position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0;
