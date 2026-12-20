@@ -32,27 +32,16 @@
     transform:translate(-50%,-50%) scale(.55);
     background:radial-gradient(ellipse at center, rgba(255,236,170,.98) 0%, rgba(255,196,64,.55) 45%, rgba(255,180,40,0) 72%);
     opacity:0; transition:opacity 1.5s ease .25s, transform 1.8s ease .25s; pointer-events:none;}
-  .door-frame{position:relative; margin:0 auto; width:min(74vw,290px); height:min(96vw,400px);
-    border:6px solid #6d5426; border-bottom-width:10px; border-radius:150px 150px 6px 6px;
+  .door-frame{position:relative; margin:0 auto; width:min(84vw,340px); aspect-ratio:4/5;
+    border:3px solid #55431f; border-radius:10px;
     box-shadow:0 0 0 3px #2c2110, 0 0 44px rgba(212,175,55,.28), inset 0 0 30px rgba(0,0,0,.8);
-    background:linear-gradient(180deg,#241a10,#171008); overflow:visible;}
+    background:#171008; overflow:visible;}
   .panel{position:absolute; top:0; width:50%; height:100%;
-    background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 3px, rgba(255,255,255,.03) 3px 6px),
-      linear-gradient(160deg,#5a3d1e 0%,#3c2812 55%,#2b1c0c 100%);
-    box-shadow:inset 0 0 26px rgba(0,0,0,.75);
+    background-image:url('assets/door.webp'); background-size:200% 100%; background-repeat:no-repeat;
+    background-color:#241a0e;
     transition:transform 1.9s cubic-bezier(.6,.02,.25,1);}
-  .panel.left{left:0; border-radius:150px 0 0 6px; transform-origin:left center;
-    border-right:2px solid #120b04;}
-  .panel.right{right:0; border-radius:0 150px 6px 0; transform-origin:right center;
-    border-left:2px solid #120b04;}
-  .panel::before{content:""; position:absolute; inset:12% 14%;
-    border:2px solid rgba(212,175,55,.4); border-radius:120px 120px 4px 4px;
-    box-shadow:inset 0 0 18px rgba(0,0,0,.6);}
-  .panel::after{content:""; position:absolute; top:52%; width:34px; height:34px; border-radius:50%;
-    border:4px solid var(--gold); box-shadow:0 0 12px rgba(212,175,55,.7), inset 0 0 6px rgba(0,0,0,.7);
-    background:radial-gradient(circle at 38% 35%, #6d5426, #241a10);}
-  .panel.left::after{right:12px;} .panel.right::after{left:12px;}
+  .panel.left{left:0; transform-origin:left center; background-position:left center;}
+  .panel.right{right:0; transform-origin:right center; background-position:right center;}
   #gate.open .panel.left{transform:rotateY(-102deg);}
   #gate.open .panel.right{transform:rotateY(102deg);}
   #gate.open .door-light{opacity:1; transform:translate(-50%,-50%) scale(1.25);}
@@ -75,9 +64,11 @@
   .gate-hint{font-size:11px; color:#8d8168; letter-spacing:.1em;}
 
   /* ---------- 守護の大蛇（恐怖演出） ---------- */
-  #serpent{position:absolute; left:50%; top:-6%; width:min(96vw,520px); z-index:5;
-    transform:translate(-50%,-38%) scale(.3); opacity:0; pointer-events:none;
-    filter:drop-shadow(0 24px 34px rgba(0,0,0,.75));}
+  #serpent{position:absolute; left:50%; top:-14%; width:min(97vw,540px); z-index:5;
+    transform:translate(-50%,-38%) scale(.3); opacity:0; pointer-events:none;}
+  #serpent img{display:block; width:100%;
+    -webkit-mask-image:radial-gradient(ellipse 63% 60% at 50% 44%, #000 56%, transparent 75%);
+    mask-image:radial-gradient(ellipse 63% 60% at 50% 44%, #000 56%, transparent 75%);}
   #serpent.attack{animation:lunge 1.7s cubic-bezier(.5,0,.3,1) forwards;}
   @keyframes lunge{
     0%{transform:translate(-50%,-38%) scale(.3); opacity:0;}
@@ -88,8 +79,6 @@
     78%{transform:translate(-50%,2%) scale(1.05); opacity:1;}
     100%{transform:translate(-50%,-30%) scale(.45); opacity:0;}
   }
-  #serpent .tongue{transform-origin:150px 218px; animation:flick .28s ease-in-out infinite alternate;}
-  @keyframes flick{from{transform:scaleY(.72);} to{transform:scaleY(1.12);}}
   #flash{position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0;
     background:radial-gradient(ellipse at center, rgba(120,0,0,0) 42%, rgba(120,0,0,.55) 100%);}
   #flash.on{animation:flashA 1.7s ease forwards;}
@@ -158,52 +147,7 @@
 <!-- 魔法の扉 -->
 <div id="gate">
   <div id="flash"></div>
-  <div id="serpent" aria-hidden="true">
-    <svg viewBox="0 0 300 300" width="100%" height="100%">
-      <defs>
-        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#4a6b35"/>
-          <stop offset=".55" stop-color="#2e4a22"/>
-          <stop offset="1" stop-color="#16240f"/>
-        </linearGradient>
-        <pattern id="scales" width="26" height="22" patternUnits="userSpaceOnUse">
-          <path d="M0 11 A13 11 0 0 1 26 11" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
-          <path d="M-13 22 A13 11 0 0 1 13 22 M13 22 A13 11 0 0 1 39 22" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
-        </pattern>
-      </defs>
-      <!-- 首 -->
-      <path d="M96 268 C 92 214 104 168 122 132 L 178 132 C 196 168 208 214 204 268 C 176 288 124 288 96 268 Z" fill="url(#skin)"/>
-      <path d="M96 268 C 92 214 104 168 122 132 L 178 132 C 196 168 208 214 204 268 C 176 288 124 288 96 268 Z" fill="url(#scales)"/>
-      <!-- 頭 -->
-      <path d="M150 8 C 214 8 248 66 244 128 C 240 192 198 252 150 274 C 102 252 60 192 56 128 C 52 66 86 8 150 8 Z" fill="url(#skin)"/>
-      <path d="M150 8 C 214 8 248 66 244 128 C 240 192 198 252 150 274 C 102 252 60 192 56 128 C 52 66 86 8 150 8 Z" fill="url(#scales)"/>
-      <!-- 眉の怒り -->
-      <path d="M66 92 L 128 108" stroke="#0d1807" stroke-width="9" stroke-linecap="round"/>
-      <path d="M234 92 L 172 108" stroke="#0d1807" stroke-width="9" stroke-linecap="round"/>
-      <!-- 目 -->
-      <ellipse cx="102" cy="122" rx="17" ry="21" fill="#ffd83d"/>
-      <ellipse cx="198" cy="122" rx="17" ry="21" fill="#ffd83d"/>
-      <ellipse cx="102" cy="122" rx="3.4" ry="17" fill="#0a0a0a"/>
-      <ellipse cx="198" cy="122" rx="3.4" ry="17" fill="#0a0a0a"/>
-      <!-- 鼻孔 -->
-      <circle cx="134" cy="182" r="4.5" fill="#0d1807"/>
-      <circle cx="166" cy="182" r="4.5" fill="#0d1807"/>
-      <!-- 口 -->
-      <ellipse cx="150" cy="222" rx="58" ry="34" fill="#2b0505"/>
-      <ellipse cx="150" cy="230" rx="44" ry="22" fill="#4d0a0a"/>
-      <!-- 牙（上） -->
-      <path d="M104 198 L 114 198 L 108 232 Z" fill="#f7f3e3"/>
-      <path d="M186 198 L 196 198 L 190 232 Z" fill="#f7f3e3"/>
-      <!-- 牙（下） -->
-      <path d="M122 246 L 130 246 L 127 226 Z" fill="#e9e2c8"/>
-      <path d="M170 246 L 178 246 L 173 226 Z" fill="#e9e2c8"/>
-      <!-- 舌 -->
-      <g class="tongue">
-        <path d="M150 240 C 148 262 146 276 138 292 M150 240 C 152 262 156 276 164 292 M150 240 L 150 268"
-              stroke="#c0272d" stroke-width="6" fill="none" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
+  <div id="serpent" aria-hidden="true"><img src="assets/serpent.webp" alt=""></div>
   <div class="door-wrap">
     <div class="door-light"></div>
     <div class="door-frame" id="doorFrame">
